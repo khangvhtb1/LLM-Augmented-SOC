@@ -1,0 +1,128 @@
+{
+  "settings": {
+    "number_of_shards": 1,
+    "number_of_replicas": 0
+  },
+  "mappings": {
+    "dynamic": "strict",
+    "properties": {
+      "doc_kind": {
+        "type": "keyword"
+      },
+      "alert_id": {
+        "type": "keyword"
+      },
+      "execution_id": {
+        "type": "keyword"
+      },
+      "workflow_id": {
+        "type": "keyword"
+      },
+      "execution_status": {
+        "type": "keyword"
+      },
+      "source": {
+        "type": "keyword"
+      },
+      "agent_id": {
+        "type": "keyword"
+      },
+      "rule_id": {
+        "type": "keyword"
+      },
+      "mitre_tactic": {
+        "type": "keyword"
+      },
+      "decoder": {
+        "type": "keyword"
+      },
+      "case_id": {
+        "type": "keyword"
+      },
+      "ai_status": {
+        "type": "keyword"
+      },
+      "ai_evidence": {
+        "type": "keyword"
+      },
+      "extraction_source": {
+        "type": "keyword"
+      },
+      "rule_tags": {
+        "type": "keyword"
+      },
+      "raw_llm_verdict": {
+        "type": "keyword"
+      },
+      "raw_verdict_provenance": {
+        "type": "keyword"
+      },
+      "final_verdict": {
+        "type": "keyword"
+      },
+      "ai_model": {
+        "type": "keyword"
+      },
+      "ai_node_status": {
+        "type": "keyword"
+      },
+      "ai_response_node": {
+        "type": "keyword"
+      },
+      "finalizer_ai_status": {
+        "type": "keyword"
+      },
+      "wazuh_index": {
+        "type": "keyword"
+      },
+      "timestamp": {
+        "type": "date"
+      },
+      "synced_at": {
+        "type": "date"
+      },
+      "case_checked_at": {
+        "type": "date"
+      },
+      "level": {
+        "type": "integer"
+      },
+      "ai_processing_ms": {
+        "type": "double"
+      },
+      "alert_to_case_s": {
+        "type": "double"
+      },
+      "alert_to_ai_s": {
+        "type": "double"
+      },
+      "execution_started_at": {
+        "type": "double"
+      },
+      "execution_completed_at": {
+        "type": "double"
+      },
+      "case_node_time": {
+        "type": "double"
+      },
+      "ai_response_time": {
+        "type": "double"
+      },
+      "historical": {
+        "type": "boolean"
+      },
+      "triage_only": {
+        "type": "boolean"
+      },
+      "case_exists": {
+        "type": "boolean"
+      },
+      "ensure_case_success": {
+        "type": "boolean"
+      },
+      "finalizer_success": {
+        "type": "boolean"
+      }
+    }
+  }
+}

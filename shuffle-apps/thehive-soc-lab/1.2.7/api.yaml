@@ -1,0 +1,86 @@
+walkoff_version: 1.4.0
+app_version: 1.2.7
+name: TheHive SOC Lab
+description: Minimal case-first adapter for the SOC-Lab. It never performs Active Response.
+tags:
+  - TheHive
+  - Case Management
+categories:
+  - Cases
+contact_info:
+  name: SOC-Lab
+  url: https://localhost.invalid
+  email: soc-lab@localhost.invalid
+authentication:
+  required: true
+  parameters:
+    - name: url
+      description: TheHive base URL
+      required: true
+      schema:
+        type: string
+    - name: api_key
+      description: TheHive service-account API key
+      required: true
+      schema:
+        type: string
+actions:
+  - name: finalize_case
+    description: Always-run AI branch finalizer. Dispatch accepted or failed updates internally; use after an unconditional branch join to avoid worker SKIPPED credential callbacks.
+    parameters:
+      - name: update_json
+        description: Case requirement, case ID, accepted/error/excluded AI state and validated AI JSON
+        required: true
+        multiline: true
+        schema:
+          type: string
+    returns:
+      schema:
+        type: object
+  - name: ensure_case
+    description: Create or reuse a case before AI processing, using Wazuh severity and deterministic deduplication keys.
+    parameters:
+      - name: alert_json
+        description: Normalized Wazuh alert JSON
+        required: true
+        multiline: true
+        schema:
+          type: string
+      - name: severity_threshold
+        description: Minimum Wazuh rule level that always creates a case
+        required: true
+        example: "7"
+        schema:
+          type: string
+    returns:
+      schema:
+        type: object
+  - name: apply_ai_result
+    description: Update an existing case with validated mock or real AI output; contradictions become unverified.
+    parameters:
+      - name: case_id
+        required: true
+        schema:
+          type: string
+      - name: ai_json
+        required: true
+        multiline: true
+        schema:
+          type: string
+    returns:
+      schema:
+        type: object
+  - name: mark_ai_failed
+    description: Comment AI failed - manual triage on the existing case.
+    parameters:
+      - name: case_id
+        required: true
+        schema:
+          type: string
+      - name: error_code
+        required: false
+        schema:
+          type: string
+    returns:
+      schema:
+        type: object

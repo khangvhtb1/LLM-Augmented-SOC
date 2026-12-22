@@ -1,0 +1,10 @@
+{
+  "type": "object",
+  "properties": {
+    "policy_evidence": {"type": ["string", "null"]},
+    "policy_relation": {"type": "string", "enum": ["PERMITTED", "PROHIBITED", "UNDETERMINED"]},
+    "verdict": {"type": "string", "enum": ["CLOSE", "ESCALATE", "ENRICH"]}
+  },
+  "required": ["policy_evidence", "policy_relation", "verdict"],
+  "additionalProperties": false
+}

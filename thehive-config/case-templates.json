@@ -1,0 +1,248 @@
+[
+  {
+    "name": "AI-SOC: Brute Force Attack",
+    "titlePrefix": "[BF]",
+    "description": "Template for brute force / credential stuffing incidents detected by AI SOC engine",
+    "severity": 2,
+    "tags": ["brute-force", "credential-attack", "ai-detected"],
+    "tlp": 2,
+    "tasks": [
+      {
+        "title": "Verify source IP in threat intelligence",
+        "description": "Check IP in MISP, VirusTotal, AbuseIPDB. Document findings.",
+        "group": "Investigation"
+      },
+      {
+        "title": "Determine if login was successful",
+        "description": "Review auth logs for success event following failures. Check for new sessions.",
+        "group": "Investigation"
+      },
+      {
+        "title": "Identify affected accounts",
+        "description": "List all accounts targeted. Identify any compromised accounts.",
+        "group": "Investigation"
+      },
+      {
+        "title": "Block source IP",
+        "description": "Block at firewall and/or WAF. Document IP and block timestamp.",
+        "group": "Containment"
+      },
+      {
+        "title": "Reset compromised credentials",
+        "description": "Force password reset for affected accounts. Invalidate active sessions.",
+        "group": "Containment"
+      },
+      {
+        "title": "Enable MFA if not already active",
+        "description": "Enforce MFA on affected accounts. Document if MFA was bypassed.",
+        "group": "Hardening"
+      },
+      {
+        "title": "Write incident report",
+        "description": "Document timeline, IOCs, impact, and actions taken.",
+        "group": "Closure"
+      }
+    ]
+  },
+  {
+    "name": "AI-SOC: Malware / Ransomware",
+    "titlePrefix": "[MLW]",
+    "description": "Template for malware detection incidents",
+    "severity": 3,
+    "tags": ["malware", "ransomware", "endpoint", "ai-detected"],
+    "tlp": 2,
+    "tasks": [
+      {
+        "title": "Isolate affected host",
+        "description": "Immediately isolate host from network. Use Wazuh active-response or manual firewall rule.",
+        "group": "Containment"
+      },
+      {
+        "title": "Collect forensic artifacts",
+        "description": "Memory dump, running processes, network connections, prefetch files, event logs.",
+        "group": "Investigation"
+      },
+      {
+        "title": "Identify malware family",
+        "description": "Submit hash to VirusTotal, Any.run, Hybrid Analysis. Check MISP for known campaign.",
+        "group": "Investigation"
+      },
+      {
+        "title": "Determine infection vector",
+        "description": "Trace how malware entered: email, web download, lateral movement, removable media.",
+        "group": "Investigation"
+      },
+      {
+        "title": "Scan for lateral spread",
+        "description": "Check for similar indicators on adjacent systems. Review network logs for spread.",
+        "group": "Investigation"
+      },
+      {
+        "title": "Eradicate malware",
+        "description": "Remove malware, persistence mechanisms, and any backdoors. Verify clean.",
+        "group": "Eradication"
+      },
+      {
+        "title": "Restore from clean backup",
+        "description": "Verify backup integrity. Restore if needed. Validate restored system.",
+        "group": "Recovery"
+      },
+      {
+        "title": "Add IOCs to MISP",
+        "description": "Share file hashes, IPs, domains, and YARA rules with threat intel platform.",
+        "group": "Closure"
+      }
+    ]
+  },
+  {
+    "name": "AI-SOC: Data Exfiltration",
+    "titlePrefix": "[EXFIL]",
+    "description": "Template for suspected data exfiltration incidents",
+    "severity": 3,
+    "tags": ["exfiltration", "data-breach", "ai-detected"],
+    "tlp": 3,
+    "tasks": [
+      {
+        "title": "Block outbound channel",
+        "description": "Block destination IP/domain. If DNS tunneling, sinkhole or block resolver.",
+        "group": "Containment"
+      },
+      {
+        "title": "Quantify data transferred",
+        "description": "Calculate volume and estimate what data was exfiltrated. Review Zeek/netflow.",
+        "group": "Investigation"
+      },
+      {
+        "title": "Identify data classification",
+        "description": "Determine if PII, financial, IP, or regulated data was involved.",
+        "group": "Investigation"
+      },
+      {
+        "title": "Identify internal source",
+        "description": "Trace which user/process initiated the transfer. Review endpoint logs.",
+        "group": "Investigation"
+      },
+      {
+        "title": "Legal and compliance notification",
+        "description": "If regulated data involved, notify legal/compliance team. Check breach notification requirements.",
+        "group": "Escalation"
+      },
+      {
+        "title": "Preserve evidence chain",
+        "description": "Ensure all logs are preserved and chain of custody documented for potential legal action.",
+        "group": "Closure"
+      }
+    ]
+  },
+  {
+    "name": "AI-SOC: Privilege Escalation",
+    "titlePrefix": "[PRIVESC]",
+    "description": "Template for privilege escalation incidents detected via Wazuh auditd, Sysmon Event 4672, or sudo abuse",
+    "severity": 3,
+    "tags": ["privilege-escalation", "lateral-movement", "ai-detected", "T1068", "T1548"],
+    "tlp": 2,
+    "tasks": [
+      {
+        "title": "Lock compromised account",
+        "description": "Immediately disable the account used for escalation. Linux: `passwd -l <user>`. Windows: `Disable-ADAccount -Identity <user>`.",
+        "group": "Containment"
+      },
+      {
+        "title": "Revoke elevated privileges",
+        "description": "Remove from sudoers, wheel group, Administrators, or Domain Admins. Document all changes.",
+        "group": "Containment"
+      },
+      {
+        "title": "Kill active sessions",
+        "description": "Terminate all active sessions for the escalated account: `pkill -u <user>` (Linux) or `logoff <session_id>` (Windows).",
+        "group": "Containment"
+      },
+      {
+        "title": "Identify the exploit or misconfiguration used",
+        "description": "Review auditd / Sysmon logs for the syscall, binary, or CVE. Check for SUID abuse, sudo token reuse, or kernel exploit.",
+        "group": "Investigation"
+      },
+      {
+        "title": "Trace process lineage",
+        "description": "Walk the parent process chain from the escalating process back to initial access.",
+        "group": "Investigation"
+      },
+      {
+        "title": "Search for persistence",
+        "description": "After escalation, check cron, systemd timers, ~/.bashrc, /etc/rc.local, startup registry keys, and SSH authorized_keys.",
+        "group": "Investigation"
+      },
+      {
+        "title": "Check for lateral movement",
+        "description": "Review SSH, RDP, SMB, and WMI connections from affected host post-escalation.",
+        "group": "Investigation"
+      },
+      {
+        "title": "Patch exploited vulnerability",
+        "description": "Apply patch for the CVE (kernel, sudo, polkit, etc.) or harden the misconfiguration.",
+        "group": "Remediation"
+      },
+      {
+        "title": "Rotate all credentials touched by escalated session",
+        "description": "Rotate SSH keys, service account passwords, API tokens accessible via the escalated session.",
+        "group": "Remediation"
+      },
+      {
+        "title": "Write incident report with MITRE mapping",
+        "description": "Document technique (T1068/T1078/T1548), timeline, IOCs, affected systems, and actions taken.",
+        "group": "Closure"
+      }
+    ]
+  },
+  {
+    "name": "AI-SOC: Web Attack",
+    "titlePrefix": "[WEB]",
+    "description": "Template for web application attacks (SQL injection, XSS, web shells, directory traversal) detected by Wazuh or WAF",
+    "severity": 2,
+    "tags": ["web-attack", "sqli", "xss", "webshell", "ai-detected", "T1190"],
+    "tlp": 2,
+    "tasks": [
+      {
+        "title": "Block attacking source IP at WAF / Firewall",
+        "description": "Immediately drop traffic from offending IP at border firewall or cloud WAF. Check if distributed botnet.",
+        "group": "Containment"
+      },
+      {
+        "title": "Disable or restrict vulnerable web route",
+        "description": "If zero-day or unpatched flaw, temporarily disable vulnerable endpoint or enable strict WAF virtual patch.",
+        "group": "Containment"
+      },
+      {
+        "title": "Inspect HTTP access and error logs",
+        "description": "Review full URI, headers, method, status codes, and response sizes. Determine if requests returned 200 OK or 500 errors.",
+        "group": "Investigation"
+      },
+      {
+        "title": "Verify database integrity and data access",
+        "description": "For SQLi: review database query logs for unauthorized SELECT/UNION/DROP statements and verify if sensitive tables were dumped.",
+        "group": "Investigation"
+      },
+      {
+        "title": "Scan web root for web shells and backdoors",
+        "description": "Run file integrity scan (Wazuh FIM) or ClamAV/YARA across /var/www/html for recently modified or newly created executable scripts.",
+        "group": "Investigation"
+      },
+      {
+        "title": "Patch application source code or dependencies",
+        "description": "Apply parameterized queries for SQLi, output encoding for XSS, strict path validation for directory traversal.",
+        "group": "Remediation"
+      },
+      {
+        "title": "Rotate backend database and service credentials",
+        "description": "If SQL injection occurred, rotate database user passwords and application connection string tokens immediately.",
+        "group": "Remediation"
+      },
+      {
+        "title": "Share attacking indicators with MISP and write report",
+        "description": "Submit attacking IP addresses, user-agents, and attack payloads to MISP. Complete post-incident review.",
+        "group": "Closure"
+      }
+    ]
+  }
+]
+

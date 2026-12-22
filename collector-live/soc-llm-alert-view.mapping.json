@@ -1,0 +1,349 @@
+{
+  "mappings": {
+    "dynamic": "strict",
+    "properties": {
+      "alert_id": {
+        "type": "keyword"
+      },
+      "execution_id": {
+        "type": "keyword"
+      },
+      "rule_id": {
+        "type": "keyword"
+      },
+      "rule_description": {
+        "type": "keyword"
+      },
+      "rule_groups": {
+        "type": "keyword"
+      },
+      "mitre_ids": {
+        "type": "keyword"
+      },
+      "mitre_tactics": {
+        "type": "keyword"
+      },
+      "agent_id": {
+        "type": "keyword"
+      },
+      "agent_name": {
+        "type": "keyword"
+      },
+      "agent_ip": {
+        "type": "keyword"
+      },
+      "location": {
+        "type": "keyword"
+      },
+      "src_ip": {
+        "type": "keyword"
+      },
+      "dst_ip": {
+        "type": "keyword"
+      },
+      "protocol": {
+        "type": "keyword"
+      },
+      "src_user": {
+        "type": "keyword"
+      },
+      "dst_user": {
+        "type": "keyword"
+      },
+      "syscheck_path": {
+        "type": "keyword"
+      },
+      "syscheck_event": {
+        "type": "keyword"
+      },
+      "syscheck_sha256_before": {
+        "type": "keyword"
+      },
+      "syscheck_sha256_after": {
+        "type": "keyword"
+      },
+      "alert_signature": {
+        "type": "keyword"
+      },
+      "alert_category": {
+        "type": "keyword"
+      },
+      "http_method": {
+        "type": "keyword"
+      },
+      "http_url": {
+        "type": "keyword"
+      },
+      "http_user_agent": {
+        "type": "keyword"
+      },
+      "audit_key": {
+        "type": "keyword"
+      },
+      "ai_status": {
+        "type": "keyword"
+      },
+      "raw_llm_verdict": {
+        "type": "keyword"
+      },
+      "final_verdict": {
+        "type": "keyword"
+      },
+      "rule_verdict": {
+        "type": "keyword"
+      },
+      "rule_tags": {
+        "type": "keyword"
+      },
+      "reasoning": {
+        "type": "text"
+      },
+      "evidence": {
+        "type": "text"
+      },
+      "uncertain_fields": {
+        "type": "text"
+      },
+      "recommended_action": {
+        "type": "keyword"
+      },
+      "llm_severity": {
+        "type": "keyword"
+      },
+      "model": {
+        "type": "keyword"
+      },
+      "digest": {
+        "type": "keyword"
+      },
+      "prompt_version": {
+        "type": "keyword"
+      },
+      "prompt_sha256": {
+        "type": "keyword"
+      },
+      "verification_status": {
+        "type": "keyword"
+      },
+      "error": {
+        "type": "keyword"
+      },
+      "case_id": {
+        "type": "keyword"
+      },
+      "case_origin": {
+        "type": "keyword"
+      },
+      "incident_group": {
+        "type": "keyword"
+      },
+      "priority": {
+        "type": "keyword"
+      },
+      "queue_rule_version": {
+        "type": "keyword"
+      },
+      "data_origin": {
+        "type": "keyword"
+      },
+      "snapshot_time": {
+        "type": "date"
+      },
+      "timestamp": {
+        "type": "date"
+      },
+      "full_log": {
+        "type": "text"
+      },
+      "input_json": {
+        "type": "text"
+      },
+      "output_json": {
+        "type": "text"
+      },
+      "rule_level": {
+        "type": "integer"
+      },
+      "src_port": {
+        "type": "integer"
+      },
+      "dst_port": {
+        "type": "integer"
+      },
+      "execution_count": {
+        "type": "integer"
+      },
+      "rule_floor_level": {
+        "type": "integer"
+      },
+      "input_tokens": {
+        "type": "integer"
+      },
+      "output_tokens": {
+        "type": "integer"
+      },
+      "confidence": {
+        "type": "double"
+      },
+      "inference_time": {
+        "type": "double"
+      },
+      "end_to_end_latency": {
+        "type": "double"
+      },
+      "queue_time": {
+        "type": "double"
+      },
+      "analyst_time": {
+        "type": "double"
+      },
+      "schema_valid": {
+        "type": "boolean"
+      },
+      "display_severity": {
+        "type": "keyword"
+      },
+      "latest_execution_timestamp": {
+        "type": "date"
+      },
+      "log_source": {
+        "type": "keyword"
+      },
+      "attack_category": {
+        "type": "keyword"
+      },
+      "mitre_technique": {
+        "type": "keyword"
+      },
+      "ssh_failure_count": {
+        "type": "integer"
+      },
+      "ssh_success_count": {
+        "type": "integer"
+      },
+      "ssh_observation_seconds": {
+        "type": "integer"
+      },
+      "ssh_count_provenance": {
+        "type": "keyword"
+      },
+      "signature_id": {
+        "type": "keyword"
+      },
+      "http_status": {
+        "type": "integer"
+      },
+      "file_owner": {
+        "type": "keyword"
+      },
+      "file_permission": {
+        "type": "keyword"
+      },
+      "process": {
+        "type": "keyword"
+      },
+      "executable": {
+        "type": "keyword"
+      },
+      "command": {
+        "type": "text"
+      },
+      "user_id": {
+        "type": "keyword"
+      },
+      "system_call": {
+        "type": "keyword"
+      },
+      "policy_override": {
+        "type": "boolean"
+      },
+      "override_reason": {
+        "type": "keyword"
+      },
+      "case_status": {
+        "type": "keyword"
+      },
+      "case_severity": {
+        "type": "integer"
+      },
+      "task_count": {
+        "type": "integer"
+      },
+      "task_completed_count": {
+        "type": "integer"
+      },
+      "thehive_sync_status": {
+        "type": "keyword"
+      },
+      "field_provenance": {
+        "type": "text"
+      },
+      "full_log_safe": {
+        "type": "text"
+      },
+      "full_log_available": {
+        "type": "boolean"
+      },
+      "redaction_applied": {
+        "type": "boolean"
+      },
+      "redaction_count": {
+        "type": "integer"
+      },
+      "redaction_categories": {
+        "type": "keyword"
+      },
+      "sanitization_status": {
+        "type": "keyword"
+      },
+      "secret_scan_status": {
+        "type": "keyword"
+      },
+      "source_reference": {
+        "type": "keyword"
+      },
+      "sanitizer_version": {
+        "type": "keyword"
+      },
+      "audit_pid": {
+        "type": "long"
+      },
+      "audit_ppid": {
+        "type": "long"
+      },
+      "audit_uid": {
+        "type": "long"
+      },
+      "audit_auid": {
+        "type": "long"
+      },
+      "audit_serial": {
+        "type": "keyword"
+      },
+      "audit_result": {
+        "type": "keyword"
+      },
+      "normalization_conflicts": {
+        "type": "keyword"
+      },
+      "source_signature_severity": {
+        "type": "integer"
+      },
+      "syscheck_path_components": {
+        "type": "keyword"
+      },
+      "audit_file_components": {
+        "type": "keyword"
+      },
+      "audit_source_executable": {
+        "type": "keyword"
+      },
+      "audit_source_serial": {
+        "type": "keyword"
+      },
+      "audit_executable_conflict": {
+        "type": "boolean"
+      }
+    }
+  }
+}

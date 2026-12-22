@@ -1,0 +1,9 @@
+[Unit]
+Description=SOC lab bounded HTTP evidence source
+After=network-online.target
+[Service]
+User=lab
+ExecStart=/usr/bin/python3 /home/lab/soc-lab-web/server.py
+Restart=on-failure
+[Install]
+WantedBy=multi-user.target

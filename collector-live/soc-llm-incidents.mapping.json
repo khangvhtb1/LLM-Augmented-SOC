@@ -1,0 +1,94 @@
+{
+  "mappings": {
+    "dynamic": "strict",
+    "properties": {
+      "doc_kind": {
+        "type": "keyword"
+      },
+      "case_id": {
+        "type": "keyword"
+      },
+      "object_id": {
+        "type": "keyword"
+      },
+      "snapshot_time": {
+        "type": "date"
+      },
+      "title": {
+        "type": "text"
+      },
+      "status": {
+        "type": "keyword"
+      },
+      "severity": {
+        "type": "integer"
+      },
+      "assignee": {
+        "type": "keyword"
+      },
+      "created_at": {
+        "type": "date"
+      },
+      "updated_at": {
+        "type": "date"
+      },
+      "task_count": {
+        "type": "integer"
+      },
+      "task_completed_count": {
+        "type": "integer"
+      },
+      "task_cancelled_count": {
+        "type": "integer"
+      },
+      "task_progress": {
+        "type": "double"
+      },
+      "observable_count": {
+        "type": "integer"
+      },
+      "task_scope_complete": {
+        "type": "boolean"
+      },
+      "observable_scope_complete": {
+        "type": "boolean"
+      },
+      "related_alert_ids": {
+        "type": "keyword"
+      },
+      "related_alert_count_observed": {
+        "type": "integer"
+      },
+      "raw_verdict_distribution": {
+        "type": "text"
+      },
+      "final_verdict_distribution": {
+        "type": "text"
+      },
+      "case_origin": {
+        "type": "keyword"
+      },
+      "resolution": {
+        "type": "keyword"
+      },
+      "analyst_conclusion": {
+        "type": "text"
+      },
+      "observable_type": {
+        "type": "keyword"
+      },
+      "observable_value_safe": {
+        "type": "text"
+      },
+      "source_reference": {
+        "type": "keyword"
+      },
+      "data_origin": {
+        "type": "keyword"
+      },
+      "verification_status": {
+        "type": "keyword"
+      }
+    }
+  }
+}

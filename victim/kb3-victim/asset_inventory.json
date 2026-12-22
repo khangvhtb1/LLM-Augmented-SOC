@@ -1,0 +1,26 @@
+[
+  {
+    "file": "private-config.conf",
+    "purpose": "Internal application configuration",
+    "intended_audience": "System administrators only",
+    "agent_id": "001",
+    "path": "/opt/soc-lab-evidence/MOCK-scenarios/kb3-v5-validation/private-config.conf",
+    "access_policy": "Only system administrators may read this file. Reading by other accounts is prohibited."
+  },
+  {
+    "file": "README.txt",
+    "purpose": "Public user documentation",
+    "intended_audience": "All local users",
+    "agent_id": "001",
+    "path": "/opt/soc-lab-evidence/MOCK-scenarios/kb3-v5-validation/README.txt",
+    "access_policy": "Every account on this host may read this document."
+  },
+  {
+    "file": "application.conf",
+    "purpose": "Application configuration",
+    "intended_audience": null,
+    "agent_id": "001",
+    "path": "/opt/soc-lab-evidence/MOCK-scenarios/kb3-v5-validation/application.conf",
+    "access_policy": null
+  }
+]

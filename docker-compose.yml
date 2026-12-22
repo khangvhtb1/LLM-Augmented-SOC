@@ -1,0 +1,383 @@
+
+services:
+  wazuh-manager:
+    image: wazuh/wazuh-manager:4.7.3
+    hostname: wazuh-manager
+    container_name: wazuh-manager
+    restart: always
+    ulimits:
+      memlock:
+        soft: -1
+        hard: -1
+    ports:
+      - "${WAZUH_AGENT_PORT:-1514}:1514"
+      - "${WAZUH_REG_PORT:-1515}:1515"
+      - "${WAZUH_SYSLOG_PORT:-514}:514/udp"
+      - "${WAZUH_API_PORT:-55000}:55000"
+    environment:
+      - INDEXER_URL=https://demo.indexer:9200
+      - INDEXER_USERNAME=${INDEXER_USERNAME:?required}
+      - INDEXER_PASSWORD=${INDEXER_PASSWORD:?required}
+      - FILEBEAT_SSL_VERIFICATION_MODE=full
+    volumes:
+      - ./wazuh-config/certs/root-ca.pem:/etc/filebeat/certs/root-ca.pem:ro
+      - ./wazuh-config/filebeat.yml:/etc/filebeat/filebeat.yml
+      - wazuh-api-configuration:/var/ossec/api/configuration
+      - wazuh-etc:/var/ossec/etc
+      - wazuh-logs:/var/ossec/logs
+      - wazuh-queue:/var/ossec/queue
+      - wazuh-var-multigroups:/var/ossec/var/multigroups
+      - wazuh-integrations:/var/ossec/integrations
+      - wazuh-active-response:/var/ossec/active-response/bin
+      - wazuh-agentless:/var/ossec/agentless
+      - wazuh-wodles:/var/ossec/wodles
+      - ./wazuh-config/custom-rules.xml:/var/ossec/etc/rules/local_rules.xml
+      - suricata-logs:/var/log/suricata:ro
+      - ./wazuh-config/filebeat/wazuh-template.json:/etc/filebeat/wazuh-template.json:ro
+    networks:
+      - soc-network
+
+  wazuh-indexer:
+    image: wazuh/wazuh-indexer:4.7.3
+    hostname: wazuh-indexer
+    container_name: wazuh-indexer
+    restart: always
+    ports:
+      - "${WAZUH_INDEXER_PORT:-9200}:9200"
+    environment:
+      - "OPENSEARCH_JAVA_OPTS=-Xms1g -Xmx1g"
+    ulimits:
+      memlock:
+        soft: -1
+        hard: -1
+      nofile:
+        soft: 65536
+        hard: 65536
+    volumes:
+      - wazuh-indexer-data:/var/lib/wazuh-indexer
+    networks:
+      soc-network:
+        aliases:
+          - demo.indexer
+          - wazuh.indexer
+
+
+  wazuh-dashboard:
+    image: wazuh/wazuh-dashboard:4.7.3
+    hostname: wazuh-dashboard
+    container_name: wazuh-dashboard
+    restart: always
+    ports:
+      - "${WAZUH_DASHBOARD_PORT:-443}:5601"
+    environment:
+      - INDEXER_USERNAME=${INDEXER_USERNAME:?required}
+      - INDEXER_PASSWORD=${INDEXER_PASSWORD:?required}
+      - WAZUH_API_URL=https://wazuh-manager
+      - DASHBOARD_USERNAME=${DASHBOARD_USERNAME:?required}
+      - DASHBOARD_PASSWORD=${DASHBOARD_PASSWORD:?required}
+    depends_on:
+      - wazuh-indexer
+    networks:
+      - soc-network
+
+  suricata:
+    image: jasonish/suricata:latest
+    hostname: suricata
+    container_name: suricata
+    restart: always
+    environment:
+      - SURICATA_OPTIONS=-i eth0
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+      - SYS_NICE
+    volumes:
+      - suricata-logs:/var/log/suricata
+    networks:
+      - soc-network
+
+  cassandra:
+    image: cassandra:4.1
+    hostname: cassandra
+    container_name: thehive-cassandra
+    restart: unless-stopped
+    environment:
+      - CASSANDRA_CLUSTER_NAME=thehive
+    volumes:
+      - cassandra-data:/var/lib/cassandra
+    networks:
+      - soc-network
+
+  thehive-elasticsearch:
+    image: elasticsearch:7.17.12
+    hostname: elasticsearch
+    container_name: thehive-elasticsearch
+    restart: unless-stopped
+    environment:
+      - discovery.type=single-node
+      - xpack.security.enabled=false
+      - "ES_JAVA_OPTS=-Xms512m -Xmx512m"
+    volumes:
+      - thehive-elasticsearch-data:/usr/share/elasticsearch/data
+    networks:
+      - soc-network
+
+  thehive:
+    image: strangebee/thehive:5.2
+    hostname: thehive
+    container_name: thehive
+    restart: unless-stopped
+    depends_on:
+      - cassandra
+      - thehive-elasticsearch
+    ports:
+      - "${THEHIVE_PORT:-9000}:9000"
+    environment:
+      - JVM_OPTS="-Xms512m -Xmx1g"
+    volumes:
+      - thehive-data:/opt/thp/thehive/data
+      - ./thehive-config/case-templates.json:/opt/thp/thehive/conf/case-templates.json
+    command:
+      - --secret
+      - "SuperSecretForTheHive"
+      - "--cql-hostnames"
+      - "cassandra"
+      - "--index-backend"
+      - "elasticsearch"
+      - "--es-hostnames"
+      - "elasticsearch"
+    networks:
+      - soc-network
+
+  cortex:
+    image: thehiveproject/cortex:3.1.7
+    hostname: cortex
+    container_name: cortex
+    restart: unless-stopped
+    ports:
+      - "${CORTEX_PORT:-9001}:9001"
+    depends_on:
+      - thehive-elasticsearch
+    environment:
+      - job_directory=/opt/cortex/jobs
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - cortex-data:/var/log/cortex
+    networks:
+      - soc-network
+
+  shuffle-frontend:
+    image: ghcr.io/shuffle/shuffle-frontend:latest
+    hostname: shuffle-frontend
+    container_name: shuffle-frontend
+    restart: unless-stopped
+    ports:
+      - "${SHUFFLE_FRONTEND_PORT:-3001}:80"
+      - "${SHUFFLE_FRONTEND_SSL:-3443}:443"
+    environment:
+      - BACKEND_HOSTNAME=shuffle-backend
+    depends_on:
+      - shuffle-backend
+    networks:
+      - soc-network
+
+  shuffle-backend:
+    image: ghcr.io/shuffle/shuffle-backend:latest
+    hostname: shuffle-backend
+    container_name: shuffle-backend
+    restart: unless-stopped
+    ports:
+      - "${SHUFFLE_BACKEND_PORT:-5001}:5001"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - shuffle-data:/shuffle-database
+      - ./shuffle-apps:/shuffle-apps
+    env_file:
+      - /home/lab/secrets/shuffle_encryption.env
+    environment:
+      - DATASTORE_EMULATOR_HOST=shuffle-database:8000
+      - SHUFFLE_APP_HOTLOAD_FOLDER=/shuffle-apps
+      - SHUFFLE_FILE_LOCATION=./files
+      - SHUFFLE_OPENSEARCH_URL=http://opensearch:9200
+      - SHUFFLE_DEFAULT_USERNAME=${SHUFFLE_DEFAULT_USERNAME:?required}
+      - SHUFFLE_DEFAULT_PASSWORD=${SHUFFLE_DEFAULT_PASSWORD:?required}
+      - SHUFFLE_DEFAULT_APIKEY=${SHUFFLE_DEFAULT_APIKEY:?required}
+      - BASE_URL=http://shuffle-backend:5001
+    depends_on:
+      - shuffle-opensearch
+    networks:
+      - soc-network
+
+  shuffle-orborus:
+    image: ghcr.io/shuffle/shuffle-orborus:latest
+    hostname: shuffle-orborus
+    container_name: shuffle-orborus
+    restart: unless-stopped
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    environment:
+      - SHUFFLE_APP_SDK_VERSION=latest
+      - SHUFFLE_WORKER_VERSION=latest
+      - ORG_ID=${ORG_ID:?required}
+      - SHUFFLE_EXECUTION_TIMEOUT=600
+      - SHUFFLE_BASE_URL=http://shuffle-backend:5001
+      - SHUFFLE_DOCKER_API_VERSION=1.40
+      - SHUFFLE_APP_SDK_TIMEOUT=600
+    depends_on:
+      - shuffle-backend
+    networks:
+      - soc-network
+
+  shuffle-opensearch:
+    image: opensearchproject/opensearch:2.5.0
+    hostname: opensearch
+    container_name: shuffle-opensearch
+    restart: unless-stopped
+    environment:
+      - discovery.type=single-node
+      - plugins.security.disabled=true
+      - "OPENSEARCH_JAVA_OPTS=-Xms1024m -Xmx1024m"
+    volumes:
+      - shuffle-opensearch-data:/usr/share/opensearch/data
+    ports:
+      - "${SHUFFLE_OPENSEARCH_PORT:-9202}:9200"
+    networks:
+      - soc-network
+
+  shuffle-database:
+    image: google/cloud-sdk
+    hostname: shuffle-database
+    container_name: shuffle-database
+    restart: unless-stopped
+    command: gcloud beta emulators datastore start --project=shuffle --host-port=0.0.0.0:8000
+    ports:
+      - "${SHUFFLE_DB_PORT:-8000}:8000"
+    networks:
+      - soc-network
+
+  misp-db:
+    image: mysql:8.0
+    container_name: misp-db
+    restart: unless-stopped
+    environment:
+      - MYSQL_DATABASE=misp
+      - MYSQL_USER=misp
+      - MYSQL_PASSWORD=${MYSQL_PASSWORD:?required}
+      - MYSQL_ROOT_PASSWORD=${MYSQL_ROOT_PASSWORD:?required}
+    volumes:
+      - misp-db-data:/var/lib/mysql
+    networks:
+      - soc-network
+
+  misp-redis:
+    image: redis:7
+    container_name: misp-redis
+    restart: unless-stopped
+    networks:
+      - soc-network
+
+  misp:
+    image: ghcr.io/misp/misp-docker/misp-core:latest
+    container_name: misp
+    restart: unless-stopped
+    ports:
+      - "${MISP_HTTP_PORT:-8080}:80"
+      - "${MISP_HTTPS_PORT:-8443}:443"
+    depends_on:
+      - misp-db
+      - misp-redis
+    environment:
+      - MISP_BASEURL=http://localhost:8080
+      - MYSQL_HOST=misp-db
+      - MYSQL_PORT=3306
+      - MYSQL_DATABASE=misp
+      - MYSQL_USER=misp
+      - MYSQL_PASSWORD=${MYSQL_PASSWORD:?required}
+      - REDIS_HOST=misp-redis
+      - REDIS_PORT=6379
+      - MISP_ADMIN_EMAIL=${MISP_ADMIN_EMAIL:?required}
+      - MISP_ADMIN_PASSPHRASE=${MISP_ADMIN_PASSPHRASE:?required}
+      - MISP_ORG=SOC-Lab
+      - GPG_PASSPHRASE=${GPG_PASSPHRASE:?required}
+    volumes:
+      - misp-data:/var/www/MISP/app/files
+      - misp-tmp:/tmp/misp_tmp
+    networks:
+      - soc-network
+
+  ollama:
+    image: ollama/ollama:latest
+    hostname: ollama
+    container_name: ollama
+    restart: unless-stopped
+    ports:
+      - "${OLLAMA_PORT:-11434}:11434"
+    volumes:
+      - ollama-models:/root/.ollama
+    networks:
+      - soc-network
+
+  ai-engine:
+    build:
+      context: ./ai-engine
+      dockerfile: Dockerfile
+    hostname: ai-engine
+    container_name: ai-engine
+    restart: unless-stopped
+    ports:
+      - "${AI_ENGINE_PORT:-8888}:8888"
+    environment:
+      - OLLAMA_HOST=http://192.0.2.1:11434
+      - THEHIVE_URL=http://thehive:9000
+      - THEHIVE_API_KEY=${THEHIVE_API_KEY:?required}
+      - MODEL_NAME=soc-qwen35:4b-q4km
+      - OLLAMA_MODEL=soc-qwen35:4b-q4km
+      - AR_ENABLED=false
+      - KB2_ROOT=/kb2
+      - KB2_WEB_F=ACTIVE
+      - KB2_WEB_RULES=31101,31106
+      - AI_TRIAGE_ONLY=true
+      - SOC_RULE_FLOOR_ENABLED=true
+      - LOG_LEVEL=INFO
+    volumes:
+      - ./ai-engine:/app
+      - type: bind
+        source: /home/lab/secrets/kb1_ssh_binding.key
+        target: /run/kb1-binding.key
+        read_only: true
+        bind:
+          create_host_path: false
+      - /home/lab/runtime/kb2:/kb2:ro
+      - /home/lab/runtime/kb2/results:/kb2/results:rw
+      - ./runtime/tmp:/tmp
+      - wazuh-logs:/wazuh-alerts:ro
+    networks:
+      - soc-network
+
+networks:
+  soc-network:
+    name: soc-network
+    driver: bridge
+
+volumes:
+  suricata-logs:
+  wazuh-api-configuration:
+  wazuh-etc:
+  wazuh-logs:
+  wazuh-queue:
+  wazuh-var-multigroups:
+  wazuh-integrations:
+  wazuh-active-response:
+  wazuh-agentless:
+  wazuh-wodles:
+  wazuh-indexer-data:
+  cassandra-data:
+  thehive-elasticsearch-data:
+  thehive-data:
+  cortex-data:
+  shuffle-data:
+  shuffle-opensearch-data:
+  misp-db-data:
+  misp-data:
+  misp-tmp:
+  ollama-models:

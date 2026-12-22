@@ -1,0 +1,36 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "path_quote",
+    "resource_type",
+    "verdict",
+    "assessment"
+  ],
+  "properties": {
+    "path_quote": {
+      "type": "string"
+    },
+    "resource_type": {
+      "type": "string",
+      "enum": [
+        "PRIVATE_CONFIG",
+        "PUBLIC_ASSET",
+        "OTHER",
+        "UNKNOWN"
+      ]
+    },
+    "verdict": {
+      "type": "string",
+      "enum": [
+        "ESCALATE",
+        "CLOSE",
+        "ENRICH"
+      ]
+    },
+    "assessment": {
+      "type": "string",
+      "minLength": 1
+    }
+  }
+}

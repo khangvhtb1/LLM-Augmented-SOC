@@ -1,0 +1,16 @@
+{
+  "version": "soc-work-queue/1.1.0",
+  "background_rules": ["5501", "5502"],
+  "never_background_rules": ["5715", "5402"],
+  "background_eligibility": "Rule nền 5501/5502 và level nguồn đã biết <7; không cần raw/final CLOSE hoặc bất kỳ output LLM nào",
+  "Gộp": "Rule nền 5501/5502 và level nguồn đã biết <7; không cần raw/final CLOSE hoặc bất kỳ output LLM nào; chỉ khi không có cờ P1/P2; ENRICH chỉ nâng lên P3. Không gộp 5715/5402.",
+  "P1": "Final ESCALATE hoặc mức sàn có bằng chứng tường minh >0",
+  "P2": "Level>=7 kể cả CLOSE; hoặc unverified, Analyst review chưa xong/chưa xác minh, bất đồng có bằng chứng, raw ESCALATE khác final",
+  "P3": "Các tín hiệu còn lại; raw/final ENRICH chỉ được nâng baseline nền lên P3",
+  "monotonicity": "LLM CLOSE không đổi baseline; thiếu LLM không cản nhận diện rule nền; LLM chỉ nâng, không xóa cờ nguồn/luật/task/unverified",
+  "work_item": "Giữ khóa case: rule|agent|srcip-or-null|floor(epoch/900)",
+  "incident_view": "Tương quan agent+entity+bucket900; entity=srcip, nếu thiếu thì path, rồi user; thiếu cả ba thì alertID. Không dùng nhãn/LLM để gộp",
+  "incident_limit": "Đây là góc nhìn điều tra suy ra, không phải incident ground truth, không sửa case hoặc workflow",
+  "missing": "null hiển thị không có dữ liệu, không suy rule_floor_level từ Wazuh level",
+  "read_only": true
+}

@@ -1,0 +1,187 @@
+{
+  "mappings": {
+    "dynamic": "strict",
+    "properties": {
+      "doc_kind": {
+        "type": "keyword"
+      },
+      "alert_id": {
+        "type": "keyword"
+      },
+      "execution_id": {
+        "type": "keyword"
+      },
+      "workflow_id": {
+        "type": "keyword"
+      },
+      "source": {
+        "type": "keyword"
+      },
+      "agent_id": {
+        "type": "keyword"
+      },
+      "rule_id": {
+        "type": "keyword"
+      },
+      "mitre_tactic": {
+        "type": "keyword"
+      },
+      "decoder": {
+        "type": "keyword"
+      },
+      "wazuh_index": {
+        "type": "keyword"
+      },
+      "case_id": {
+        "type": "keyword"
+      },
+      "execution_status": {
+        "type": "keyword"
+      },
+      "ai_status": {
+        "type": "keyword"
+      },
+      "ai_evidence": {
+        "type": "keyword"
+      },
+      "ai_source": {
+        "type": "keyword"
+      },
+      "llm_raw_verdict": {
+        "type": "keyword"
+      },
+      "raw_verdict_provenance": {
+        "type": "keyword"
+      },
+      "final_verdict": {
+        "type": "keyword"
+      },
+      "rule_tags": {
+        "type": "keyword"
+      },
+      "ai_model": {
+        "type": "keyword"
+      },
+      "ai_node_status": {
+        "type": "keyword"
+      },
+      "ai_response_node": {
+        "type": "keyword"
+      },
+      "finalizer_ai_status": {
+        "type": "keyword"
+      },
+      "ground_truth_label": {
+        "type": "keyword"
+      },
+      "label_provenance": {
+        "type": "keyword"
+      },
+      "coverage": {
+        "type": "keyword"
+      },
+      "source_wazuh_status": {
+        "type": "keyword"
+      },
+      "source_shuffle_status": {
+        "type": "keyword"
+      },
+      "source_thehive_status": {
+        "type": "keyword"
+      },
+      "timestamp": {
+        "type": "date"
+      },
+      "synced_at": {
+        "type": "date"
+      },
+      "case_checked_at": {
+        "type": "date"
+      },
+      "last_success_at": {
+        "type": "date"
+      },
+      "level": {
+        "type": "integer"
+      },
+      "rule_floor_level": {
+        "type": "integer"
+      },
+      "shuffle_returned": {
+        "type": "integer"
+      },
+      "shuffle_known_pending": {
+        "type": "integer"
+      },
+      "shuffle_total": {
+        "type": "integer"
+      },
+      "triage_only": {
+        "type": "boolean"
+      },
+      "finalizer_success": {
+        "type": "boolean"
+      },
+      "ensure_case_success": {
+        "type": "boolean"
+      },
+      "case_exists": {
+        "type": "boolean"
+      },
+      "historical": {
+        "type": "boolean"
+      },
+      "write_halted": {
+        "type": "boolean"
+      },
+      "ai_engine_processing_ms": {
+        "type": "double"
+      },
+      "alert_to_case_node_s": {
+        "type": "double"
+      },
+      "alert_to_ai_response_s": {
+        "type": "double"
+      },
+      "execution_started_at": {
+        "type": "double"
+      },
+      "execution_completed_at": {
+        "type": "double"
+      },
+      "case_node_completed_at": {
+        "type": "double"
+      },
+      "ai_response_node_completed_at": {
+        "type": "double"
+      },
+      "cycle_duration_s": {
+        "type": "double"
+      },
+      "last_success": {
+        "type": "date"
+      },
+      "snapshot_time": {
+        "type": "date"
+      },
+      "data_freshness": {
+        "type": "keyword"
+      },
+      "sync_delay": {
+        "type": "double"
+      },
+      "source_coverage": {
+        "type": "keyword"
+      },
+      "collector_status": {
+        "type": "keyword"
+      },
+      "validation_passed": {
+        "type": "boolean"
+      },
+      "watermark": {
+        "type": "keyword"
+      }
+    }
+  }
+}

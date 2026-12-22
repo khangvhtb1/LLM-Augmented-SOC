@@ -1,0 +1,18 @@
+{
+  "wazuh_helper": "/home/lab/AI-Augmented-SOC-Lab/scripts/indexer-ro.py",
+  "shuffle_url": "http://127.0.0.1:5001",
+  "shuffle_key": "/home/lab/secrets/shuffle_agent.key",
+  "workflow_id": "REPLACE_ME",
+  "hive_url": "http://127.0.0.1:9000",
+  "hive_key": "/home/lab/secrets/thehive_shuffle.key",
+  "indexer_url": "https://demo.indexer:9200",
+  "indexer_ca": "/path/to/verified/root-ca.pem",
+  "writer_user": "soc_triage_writer",
+  "writer_password": "/home/lab/secrets/soc_triage_writer.pass",
+  "checkpoint": "/home/lab/soc-dashboard-observer/state/checkpoint.json",
+  "history_from": "2026-11-28T00:00:00Z",
+  "deployment_time": "2026-12-02T18:20:00Z",
+  "initializer_user": "soc_triage_init",
+  "initializer_password": "/home/lab/secrets/soc_triage_init.pass",
+  "shuffle_page_size": 100
+}

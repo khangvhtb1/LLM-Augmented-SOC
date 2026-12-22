@@ -1,0 +1,10 @@
+{
+  "integration_config_sha256": null,
+  "automatic_live_write_approved": null,
+  "targets": null,
+  "poll_seconds": null,
+  "state_dir": null,
+  "legacy_checkpoint": null,
+  "legacy_checkpoint_sha256": null,
+  "authority": null
+}
